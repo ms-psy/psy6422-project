@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-11">
+
+<title>PSY6422 Project</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="PSY6422_project_files/libs/clipboard/clipboard.min.js"></script>
+<script src="PSY6422_project_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="PSY6422_project_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="PSY6422_project_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="PSY6422_project_files/libs/quarto-html/popper.min.js"></script>
+<script src="PSY6422_project_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="PSY6422_project_files/libs/quarto-html/anchor.min.js"></script>
+<link href="PSY6422_project_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="PSY6422_project_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="PSY6422_project_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="PSY6422_project_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="PSY6422_project_files/libs/bootstrap/bootstrap-4f411e114d711e524ac8968afe1debc7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="PSY6422_project_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="PSY6422_project_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="PSY6422_project_files/libs/plotly-binding-4.12.1/plotly.js"></script>
+
+<script src="PSY6422_project_files/libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="PSY6422_project_files/libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="PSY6422_project_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="PSY6422_project_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="PSY6422_project_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="PSY6422_project_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#wildfires-across-different-english-areas-2010-to-2026" id="toc-wildfires-across-different-english-areas-2010-to-2026" class="nav-link active" data-scroll-target="#wildfires-across-different-english-areas-2010-to-2026"><span class="header-section-number">1</span> Wildfires Across Different English Areas (2010 to 2026)</a>
+  <ul class="collapse">
+  <li><a href="#the-data-origins" id="toc-the-data-origins" class="nav-link" data-scroll-target="#the-data-origins"><span class="header-section-number">1.1</span> The Data Origins</a></li>
+  <li><a href="#sec-data" id="toc-sec-data" class="nav-link" data-scroll-target="#sec-data"><span class="header-section-number">1.2</span> Research Question</a></li>
+  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation"><span class="header-section-number">1.3</span> Data Preparation</a></li>
+  <li><a href="#visualisation-1" id="toc-visualisation-1" class="nav-link" data-scroll-target="#visualisation-1"><span class="header-section-number">1.4</span> Visualisation 1</a></li>
+  <li><a href="#visualisation-2" id="toc-visualisation-2" class="nav-link" data-scroll-target="#visualisation-2"><span class="header-section-number">1.5</span> Visualisation 2</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">2</span> Summary</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">PSY6422 Project</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="wildfires-across-different-english-areas-2010-to-2026" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Wildfires Across Different English Areas (2010 to 2026)</h1>
+<div class="callout callout-style-default callout-note callout-empty-content callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Before following along, please make sure that you have all the appropriate packages installed and loaded. Refer to the README and as listed below.
+</div>
+</div>
+<div class="callout-body-container callout-body">
+
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#packages to load </span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl) </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtext)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="the-data-origins" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="the-data-origins"><span class="header-section-number">1.1</span> The Data Origins</h2>
+<p>The data used in this project was gathered from the government <a href="https://www.gov.uk/government/statistics/provisional-wildfire-statistics-for-england-2010-to-2026">website</a>, which provides wildfire statistical data for different English regions.</p>
+<p>The website contains numerous wildfire data excel spreadsheets, for the purpose of this project the spreadsheet titled “Table A83” was selected.</p>
+</section>
+<section id="sec-data" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-data"><span class="header-section-number">1.2</span> Research Question</h2>
+This project set out to investigate whether the number of English wildfires increased with the year, along with whether rural or urban English areas experience more wildfires. 
+
+Note: Because of the specific research question, the only excel sheet used was “Data – casualties”. 
+<pre><code></code></pre>
+</section>
+<section id="data-preparation" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="data-preparation"><span class="header-section-number">1.3</span> Data Preparation</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#loaded in the data and specific excel spreadsheet </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Wildfire_data <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">here</span>(<span class="st">"Wildfires_Big_Dataset.xlsx"</span>), </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">sheet =</span> <span class="st">"Data - casualties"</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#viewed the data to see which headings it contained </span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">view</span>(Wildfire_data)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(Wildfire_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 13
+  CALENDAR_YEAR MONTH_NAME FRS_NAME       IS_MET_NON_MET   URBAN_RURAL       
+          &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;          &lt;chr&gt;            &lt;chr&gt;             
+1          2010 April      Avon           Non-metropolitan Urban             
+2          2010 April      Berkshire      Non-metropolitan Urban             
+3          2010 April      Cambridgeshire Non-metropolitan Intermediate urban
+4          2010 April      Cheshire       Non-metropolitan Urban             
+5          2010 April      Cleveland      Non-metropolitan Urban             
+6          2010 April      Cornwall       Non-metropolitan Majority rural    
+# ℹ 8 more variables: `Number of wildfires` &lt;dbl&gt;,
+#   `Number of fatalities` &lt;dbl&gt;, `Number of casualties` &lt;dbl&gt;,
+#   `Hospital casualties` &lt;dbl&gt;, `Hospital severe casualties` &lt;dbl&gt;,
+#   `Hospital slight casualties` &lt;dbl&gt;, `First aid casualties` &lt;dbl&gt;,
+#   `Precautionary casualties` &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#got a summary of the data</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(Wildfire_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> CALENDAR_YEAR      MONTH_NAME        FRS_NAME      IS_MET_NON_MET
+ Min.   :2010   Length   :2986   Length   :2986   Length   :2986  
+ 1st Qu.:2014   N.unique :  12   N.unique :  43   N.unique :   2  
+ Median :2018   N.blank  :   0   N.blank  :   0   N.blank  :   0  
+ Mean   :2018   Min.nchar:   3   Min.nchar:   4   Min.nchar:  12  
+ 3rd Qu.:2022   Max.nchar:   9   Max.nchar:  27   Max.nchar:  16  
+ Max.   :2026                                                     
+    URBAN_RURAL   Number of wildfires Number of fatalities Number of casualties
+ Length   :2986   Min.   : 1.000      Min.   :0.0000000    Min.   : 0.00000    
+ N.unique :   4   1st Qu.: 1.000      1st Qu.:0.0000000    1st Qu.: 0.00000    
+ N.blank  :   0   Median : 2.000      Median :0.0000000    Median : 0.00000    
+ Min.nchar:   5   Mean   : 3.645      Mean   :0.0003349    Mean   : 0.06932    
+ Max.nchar:  18   3rd Qu.: 4.000      3rd Qu.:0.0000000    3rd Qu.: 0.00000    
+                  Max.   :70.000      Max.   :1.0000000    Max.   :20.00000    
+ Hospital casualties Hospital severe casualties Hospital slight casualties
+ Min.   :0.00000     Min.   :0.000000           Min.   :0.00000           
+ 1st Qu.:0.00000     1st Qu.:0.000000           1st Qu.:0.00000           
+ Median :0.00000     Median :0.000000           Median :0.00000           
+ Mean   :0.02143     Mean   :0.002679           Mean   :0.01875           
+ 3rd Qu.:0.00000     3rd Qu.:0.000000           3rd Qu.:0.00000           
+ Max.   :4.00000     Max.   :2.000000           Max.   :3.00000           
+ First aid casualties Precautionary casualties
+ Min.   : 0.00000     Min.   :0.00000         
+ 1st Qu.: 0.00000     1st Qu.:0.00000         
+ Median : 0.00000     Median :0.00000         
+ Mean   : 0.03382     Mean   :0.01407         
+ 3rd Qu.: 0.00000     3rd Qu.:0.00000         
+ Max.   :19.00000     Max.   :4.00000         </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#cleaning column names </span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">clean_names</span>(Wildfire_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2,986 × 13
+   calendar_year month_name frs_name             is_met_non_met   urban_rural   
+           &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;                &lt;chr&gt;            &lt;chr&gt;         
+ 1          2010 April      Avon                 Non-metropolitan Urban         
+ 2          2010 April      Berkshire            Non-metropolitan Urban         
+ 3          2010 April      Cambridgeshire       Non-metropolitan Intermediate …
+ 4          2010 April      Cheshire             Non-metropolitan Urban         
+ 5          2010 April      Cleveland            Non-metropolitan Urban         
+ 6          2010 April      Cornwall             Non-metropolitan Majority rural
+ 7          2010 April      Cumbria              Non-metropolitan Majority rural
+ 8          2010 April      Derbyshire           Non-metropolitan Intermediate …
+ 9          2010 April      Devon and Somerset   Non-metropolitan Intermediate …
+10          2010 April      Dorset and Wiltshire Non-metropolitan Intermediate …
+# ℹ 2,976 more rows
+# ℹ 8 more variables: number_of_wildfires &lt;dbl&gt;, number_of_fatalities &lt;dbl&gt;,
+#   number_of_casualties &lt;dbl&gt;, hospital_casualties &lt;dbl&gt;,
+#   hospital_severe_casualties &lt;dbl&gt;, hospital_slight_casualties &lt;dbl&gt;,
+#   first_aid_casualties &lt;dbl&gt;, precautionary_casualties &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#assinging cleaned data to new object</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>Wildfire_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(Wildfire_data) </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(Wildfire_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 13
+  calendar_year month_name frs_name       is_met_non_met   urban_rural       
+          &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;          &lt;chr&gt;            &lt;chr&gt;             
+1          2010 April      Avon           Non-metropolitan Urban             
+2          2010 April      Berkshire      Non-metropolitan Urban             
+3          2010 April      Cambridgeshire Non-metropolitan Intermediate urban
+4          2010 April      Cheshire       Non-metropolitan Urban             
+5          2010 April      Cleveland      Non-metropolitan Urban             
+6          2010 April      Cornwall       Non-metropolitan Majority rural    
+# ℹ 8 more variables: number_of_wildfires &lt;dbl&gt;, number_of_fatalities &lt;dbl&gt;,
+#   number_of_casualties &lt;dbl&gt;, hospital_casualties &lt;dbl&gt;,
+#   hospital_severe_casualties &lt;dbl&gt;, hospital_slight_casualties &lt;dbl&gt;,
+#   first_aid_casualties &lt;dbl&gt;, precautionary_casualties &lt;dbl&gt;</code></pre>
+</div>
+</div>
+In order to use this data to analyse and make visualisations, I had to choose the appropriate columns to answer my research questions.
+
+In this case, "calendar_year", "is_met_non_met", "urban_rural" and "number_of_wildfires". 
+
+However, the calendar year was incompatible with the analysis and visualisations needed for this project, as it was a numeric value and so it had to be changed to a categorical value.
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#changing type of variable </span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Wildfire_clean<span class="sc">$</span>calendar_year <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(Wildfire_clean<span class="sc">$</span>calendar_year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+Before making the visualisations, the desired columns needed to be grouped together, collapsing the irrelevant columns. 
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#grouped data columns together </span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>df<span class="ot">&lt;-</span>Wildfire_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(calendar_year, is_met_non_met, urban_rural, number_of_wildfires)<span class="sc">%&gt;%</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">reframe</span>(number_of_wildfires, <span class="at">n =</span> <span class="fu">n</span>()) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Due to this being a large data set, duplicate values needed to be removed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#removing duplicates </span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">duplicated</span>(df)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>new_clean <span class="ot">&lt;-</span> <span class="fu">distinct</span>(df)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(new_clean) </span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#viewing new data</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">view</span>(new_clean)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(new_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="visualisation-1" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="visualisation-1"><span class="header-section-number">1.4</span> Visualisation 1</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#making reversed bar chart</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">#Calculating the correct total wildfires per year</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>yearly_bars <span class="ot">&lt;-</span> new_clean <span class="sc">%&gt;%</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(calendar_year) <span class="sc">%&gt;%</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_wildfires =</span> <span class="fu">sum</span>(number_of_wildfires <span class="sc">*</span> n, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">#creating the bar chart using ggplot and customising the theme</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(yearly_bars, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(calendar_year), <span class="at">y =</span> total_wildfires)) <span class="sc">+</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#D55E00"</span>) <span class="sc">+</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>))) <span class="sc">+</span> </span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Number of Wildfires in England from 2010 to 2026"</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Wildfires"</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">14</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>),      </span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>, <span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PSY6422_project_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Whilst creating this bar chart I ran into an issue with my original cleaned data (new_clean). This data set has summarised the number of wildfires and number of column, and so when I originally plotted my bar chart, the wildfire values were incorrect.</p>
+<p>Using the function ‘<strong>geom_col()</strong>’ helped to plot my true numeric values., as it made the bar height proportionate to the number of wildfires in each individual year.</p>
+<p>For a better visualisation experience, plotting the ’Year” values on the Y axis helped with readability.</p>
+<p>This graph shows that the highest years across all English areas were 2018, 2022 and 2026. There is a slight difference over the years, with the more recent years experiencing a higher number of wildfires. However, this trend is not consistent, with no steady increase of wildfires over the years.</p>
+</section>
+<section id="visualisation-2" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="visualisation-2"><span class="header-section-number">1.5</span> Visualisation 2</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#interactive heatmap showing the number of wildfires in rural and urban areas from 2010 to 2026</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co">#Pulling out the 4 key dates I want plotted on x axis and summarising the number of wildfires</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>plot_data <span class="ot">&lt;-</span> new_clean <span class="sc">%&gt;%</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year_num =</span> <span class="fu">as.numeric</span>(<span class="fu">substr</span>(<span class="fu">as.character</span>(calendar_year), <span class="dv">1</span>, <span class="dv">4</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(year_num)) <span class="sc">%&gt;%</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year_num, urban_rural) <span class="sc">%&gt;%</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_wildfires =</span> <span class="fu">sum</span>(number_of_wildfires, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">urban_rural =</span> <span class="fu">fct_reorder</span>(urban_rural, total_wildfires, <span class="at">.fun =</span> <span class="st">"mean"</span>))</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co">#Creating the heatmap with chosen themes</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>Wildfire_heatmap <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> plot_data,</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> year_num,</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> urban_rural,</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> total_wildfires,</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="fu">paste0</span>(</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Year: "</span>, year_num, <span class="st">"&lt;br&gt;"</span>,</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Area: "</span>, urban_rural, <span class="st">"&lt;br&gt;"</span>,</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Wildfires: "</span>, total_wildfires</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"inferno"</span>) <span class="sc">+</span></span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2010</span>, <span class="fu">max</span>(plot_data<span class="sc">$</span>year_num, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">by =</span> <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Heatmap of Wildfires Across English Areas"</span>,</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Ranging from 2010 to 2026"</span>,</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Area"</span>,</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Wildfire Frequency"</span></span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a><span class="co">#loading the interactive heatmap </span></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(Wildfire_heatmap, <span class="at">tooltip =</span> <span class="st">"text"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-0fb614f72adc964d000d" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-0fb614f72adc964d000d">{"x":{"data":[{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"y":[1,2,3,4],"z":[[0.05046728971962617,0.067289719626168226,0.037383177570093455,0.061682242990654203,0.0056074766355140183,0.035514018691588788,0.035514018691588788,0.018691588785046728,0.022429906542056073,0.029906542056074768,0.013084112149532711,0.041121495327102804,0.057943925233644861,0.0056074766355140183,0,0.052336448598130844,0.020560747663551402],[0.16635514018691588,0.14392523364485982,0.063551401869158877,0.09719626168224299,0.029906542056074768,0.061682242990654203,0.084112149532710276,0.035514018691588788,0.24859813084112151,0.041121495327102804,0.035514018691588788,0.026168224299065422,0.38691588785046727,0.028037383177570093,0.056074766355140186,0.085981308411214957,0.28971962616822428],[0.13084112149532709,0.061682242990654203,0.057943925233644861,0.076635514018691592,0.067289719626168226,0.14392523364485982,0.11214953271028037,0.048598130841121495,0.28598130841121494,0.082242990654205608,0.082242990654205608,0.022429906542056073,0.61121495327102804,0.035514018691588788,0.084112149532710276,0.27850467289719627,0.52336448598130836],[0.37009345794392523,0.37009345794392523,0.078504672897196259,0.28785046728971964,0.057943925233644861,0.13457943925233645,0.13644859813084112,0.12523364485981309,0.86355140186915891,0.15887850467289719,0.12336448598130841,0.10654205607476636,0.96635514018691593,0.069158878504672894,0.065420560747663545,0.40186915887850466,1]],"text":[["Year: 2010<br>Area: Majority rural<br>Wildfires: 30","Year: 2011<br>Area: Majority rural<br>Wildfires: 39","Year: 2012<br>Area: Majority rural<br>Wildfires: 23","Year: 2013<br>Area: Majority rural<br>Wildfires: 36","Year: 2014<br>Area: Majority rural<br>Wildfires: 6","Year: 2015<br>Area: Majority rural<br>Wildfires: 22","Year: 2016<br>Area: Majority rural<br>Wildfires: 22","Year: 2017<br>Area: Majority rural<br>Wildfires: 13","Year: 2018<br>Area: Majority rural<br>Wildfires: 15","Year: 2019<br>Area: Majority rural<br>Wildfires: 19","Year: 2020<br>Area: Majority rural<br>Wildfires: 10","Year: 2021<br>Area: Majority rural<br>Wildfires: 25","Year: 2022<br>Area: Majority rural<br>Wildfires: 34","Year: 2023<br>Area: Majority rural<br>Wildfires: 6","Year: 2024<br>Area: Majority rural<br>Wildfires: 3","Year: 2025<br>Area: Majority rural<br>Wildfires: 31","Year: 2026<br>Area: Majority rural<br>Wildfires: 14"],["Year: 2010<br>Area: Intermediate rural<br>Wildfires: 92","Year: 2011<br>Area: Intermediate rural<br>Wildfires: 80","Year: 2012<br>Area: Intermediate rural<br>Wildfires: 37","Year: 2013<br>Area: Intermediate rural<br>Wildfires: 55","Year: 2014<br>Area: Intermediate rural<br>Wildfires: 19","Year: 2015<br>Area: Intermediate rural<br>Wildfires: 36","Year: 2016<br>Area: Intermediate rural<br>Wildfires: 48","Year: 2017<br>Area: Intermediate rural<br>Wildfires: 22","Year: 2018<br>Area: Intermediate rural<br>Wildfires: 136","Year: 2019<br>Area: Intermediate rural<br>Wildfires: 25","Year: 2020<br>Area: Intermediate rural<br>Wildfires: 22","Year: 2021<br>Area: Intermediate rural<br>Wildfires: 17","Year: 2022<br>Area: Intermediate rural<br>Wildfires: 210","Year: 2023<br>Area: Intermediate rural<br>Wildfires: 18","Year: 2024<br>Area: Intermediate rural<br>Wildfires: 33","Year: 2025<br>Area: Intermediate rural<br>Wildfires: 49","Year: 2026<br>Area: Intermediate rural<br>Wildfires: 158"],["Year: 2010<br>Area: Intermediate urban<br>Wildfires: 73","Year: 2011<br>Area: Intermediate urban<br>Wildfires: 36","Year: 2012<br>Area: Intermediate urban<br>Wildfires: 34","Year: 2013<br>Area: Intermediate urban<br>Wildfires: 44","Year: 2014<br>Area: Intermediate urban<br>Wildfires: 39","Year: 2015<br>Area: Intermediate urban<br>Wildfires: 80","Year: 2016<br>Area: Intermediate urban<br>Wildfires: 63","Year: 2017<br>Area: Intermediate urban<br>Wildfires: 29","Year: 2018<br>Area: Intermediate urban<br>Wildfires: 156","Year: 2019<br>Area: Intermediate urban<br>Wildfires: 47","Year: 2020<br>Area: Intermediate urban<br>Wildfires: 47","Year: 2021<br>Area: Intermediate urban<br>Wildfires: 15","Year: 2022<br>Area: Intermediate urban<br>Wildfires: 330","Year: 2023<br>Area: Intermediate urban<br>Wildfires: 22","Year: 2024<br>Area: Intermediate urban<br>Wildfires: 48","Year: 2025<br>Area: Intermediate urban<br>Wildfires: 152","Year: 2026<br>Area: Intermediate urban<br>Wildfires: 283"],["Year: 2010<br>Area: Urban<br>Wildfires: 201","Year: 2011<br>Area: Urban<br>Wildfires: 201","Year: 2012<br>Area: Urban<br>Wildfires: 45","Year: 2013<br>Area: Urban<br>Wildfires: 157","Year: 2014<br>Area: Urban<br>Wildfires: 34","Year: 2015<br>Area: Urban<br>Wildfires: 75","Year: 2016<br>Area: Urban<br>Wildfires: 76","Year: 2017<br>Area: Urban<br>Wildfires: 70","Year: 2018<br>Area: Urban<br>Wildfires: 465","Year: 2019<br>Area: Urban<br>Wildfires: 88","Year: 2020<br>Area: Urban<br>Wildfires: 69","Year: 2021<br>Area: Urban<br>Wildfires: 60","Year: 2022<br>Area: Urban<br>Wildfires: 520","Year: 2023<br>Area: Urban<br>Wildfires: 40","Year: 2024<br>Area: Urban<br>Wildfires: 38","Year: 2025<br>Area: Urban<br>Wildfires: 218","Year: 2026<br>Area: Urban<br>Wildfires: 538"]],"colorscale":[[0,"#000004"],[0.0056074766355140183,"#030109"],[0.013084112149532711,"#08020E"],[0.018691588785046728,"#0C0312"],[0.020560747663551402,"#0D0413"],[0.022429906542056073,"#0E0414"],[0.026168224299065422,"#0F0515"],[0.028037383177570093,"#100516"],[0.029906542056074768,"#110517"],[0.035514018691588788,"#130619"],[0.037383177570093455,"#14061A"],[0.041121495327102804,"#15071C"],[0.048598130841121495,"#18081F"],[0.05046728971962617,"#180920"],[0.052336448598130844,"#190921"],[0.056074766355140186,"#1A0A22"],[0.057943925233644861,"#1A0A23"],[0.061682242990654203,"#1B0B25"],[0.063551401869158877,"#1B0B25"],[0.065420560747663545,"#1C0B26"],[0.067289719626168226,"#1C0C27"],[0.069158878504672894,"#1D0C28"],[0.076635514018691592,"#1E0D2B"],[0.078504672897196259,"#1F0D2C"],[0.082242990654205608,"#200D2E"],[0.084112149532710276,"#200D2F"],[0.085981308411214957,"#210D30"],[0.09719626168224299,"#240E35"],[0.10654205607476636,"#270E39"],[0.11214953271028037,"#280E3C"],[0.12336448598130841,"#2C0E41"],[0.12523364485981309,"#2C0E42"],[0.13084112149532709,"#2E0E45"],[0.13457943925233645,"#2F0E47"],[0.13644859813084112,"#2F0E48"],[0.14392523364485982,"#320E4B"],[0.15887850467289719,"#360D53"],[0.16635514018691588,"#380D57"],[0.24859813084112151,"#581068"],[0.27850467289719627,"#641468"],[0.28598130841121494,"#671568"],[0.28785046728971964,"#681568"],[0.28971962616822428,"#691568"],[0.37009345794392523,"#882167"],[0.38691588785046727,"#8E2467"],[0.40186915887850466,"#942667"],[0.52336448598130836,"#C2404D"],[0.61121495327102804,"#DF5639"],[0.86355140186915891,"#FFC249"],[0.96635514018691593,"#FFF08E"],[1,"#FCFFA4"]],"type":"heatmap","showscale":false,"autocolorscale":false,"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[2010],"y":[1],"name":"965aac62b3a229122e5efb2b3391eea4","type":"scatter","mode":"markers","opacity":0,"hoverinfo":"skip","showlegend":false,"marker":{"color":[0,1],"colorscale":[[0,"#000004"],[0.0033444816053511714,"#020107"],[0.006688963210702341,"#040109"],[0.01003344481605351,"#06020C"],[0.013377926421404682,"#08020E"],[0.016722408026755852,"#0A0310"],[0.02006688963210702,"#0C0312"],[0.023411371237458192,"#0E0414"],[0.026755852842809364,"#100516"],[0.030100334448160532,"#110517"],[0.033444816053511704,"#130619"],[0.036789297658862873,"#14061A"],[0.040133779264214041,"#15071B"],[0.043478260869565216,"#16081D"],[0.046822742474916385,"#17081E"],[0.05016722408026756,"#180920"],[0.053511705685618728,"#190921"],[0.05685618729096989,"#1A0A23"],[0.060200668896321065,"#1A0B24"],[0.06354515050167224,"#1B0B25"],[0.066889632107023408,"#1C0C27"],[0.070234113712374577,"#1D0C28"],[0.073578595317725745,"#1E0C2A"],[0.076923076923076927,"#1F0D2B"],[0.080267558528428082,"#1F0D2D"],[0.083612040133779264,"#200D2E"],[0.086956521739130432,"#210D30"],[0.090301003344481601,"#220E32"],[0.093645484949832769,"#230E33"],[0.096989966555183937,"#240E35"],[0.10033444816053512,"#250E36"],[0.10367892976588627,"#260E38"],[0.10702341137123746,"#270E39"],[0.11036789297658862,"#280E3B"],[0.11371237458193979,"#290E3D"],[0.11705685618729098,"#2A0E3E"],[0.12040133779264213,"#2B0E40"],[0.1237458193979933,"#2C0E41"],[0.12709030100334448,"#2D0E43"],[0.13043478260869565,"#2E0E45"],[0.13377926421404682,"#2F0E46"],[0.13712374581939799,"#300E48"],[0.14046822742474915,"#310E4A"],[0.14381270903010032,"#320E4B"],[0.14715719063545149,"#320E4D"],[0.15050167224080266,"#330D4F"],[0.15384615384615385,"#340D50"],[0.15719063545150502,"#350D52"],[0.16053511705685616,"#360D54"],[0.16387959866220733,"#370D55"],[0.16722408026755853,"#380D57"],[0.1705685618729097,"#390D59"],[0.17391304347826086,"#3A0C5A"],[0.17725752508361203,"#3B0C5C"],[0.1806020066889632,"#3C0C5E"],[0.18394648829431437,"#3D0C60"],[0.18729096989966554,"#3E0B61"],[0.19063545150501671,"#3F0B63"],[0.19397993311036787,"#400B65"],[0.19732441471571907,"#410A67"],[0.20066889632107024,"#420A68"],[0.20401337792642138,"#440A68"],[0.20735785953177255,"#460B68"],[0.21070234113712374,"#470B68"],[0.21404682274247491,"#490C68"],[0.21739130434782608,"#4A0C68"],[0.22073578595317725,"#4C0C68"],[0.22408026755852842,"#4D0D68"],[0.22742474916387959,"#4F0D68"],[0.23076923076923075,"#500D68"],[0.23411371237458195,"#520E68"],[0.23745819397993309,"#530E68"],[0.24080267558528426,"#540F68"],[0.24414715719063546,"#560F68"],[0.2474916387959866,"#571068"],[0.25083612040133779,"#591068"],[0.25418060200668896,"#5A1068"],[0.25752508361204007,"#5C1168"],[0.2608695652173913,"#5D1168"],[0.26421404682274247,"#5E1268"],[0.26755852842809363,"#601268"],[0.2709030100334448,"#611368"],[0.27424749163879597,"#621368"],[0.27759197324414714,"#641468"],[0.28093645484949831,"#651468"],[0.28428093645484948,"#661568"],[0.28762541806020064,"#681568"],[0.29096989966555187,"#691568"],[0.29431438127090298,"#6A1668"],[0.2976588628762542,"#6C1668"],[0.30100334448160532,"#6D1768"],[0.30434782608695649,"#6E1768"],[0.30769230769230771,"#701868"],[0.31103678929765882,"#711868"],[0.31438127090301005,"#721968"],[0.31772575250836116,"#741968"],[0.32107023411371233,"#751A68"],[0.32441471571906355,"#761A68"],[0.32775919732441466,"#781B68"],[0.33110367892976589,"#791B68"],[0.33444816053511706,"#7A1C68"],[0.33779264214046822,"#7B1C68"],[0.34113712374581939,"#7D1D68"],[0.34448160535117051,"#7E1D68"],[0.34782608695652173,"#7F1E67"],[0.3511705685618729,"#811E67"],[0.35451505016722407,"#821F67"],[0.35785953177257523,"#831F67"],[0.3612040133779264,"#842067"],[0.36454849498327757,"#862067"],[0.36789297658862874,"#872167"],[0.37123745819397991,"#882167"],[0.37458193979933108,"#892267"],[0.3779264214046823,"#8B2367"],[0.38127090301003341,"#8C2367"],[0.38461538461538464,"#8D2467"],[0.38795986622073575,"#8E2467"],[0.39130434782608692,"#902567"],[0.39464882943143814,"#912567"],[0.39799331103678925,"#922667"],[0.40133779264214048,"#942667"],[0.40468227424749159,"#952766"],[0.40802675585284276,"#962865"],[0.41137123745819398,"#982865"],[0.4147157190635451,"#992964"],[0.41806020066889632,"#9A2A63"],[0.42140468227424749,"#9B2A63"],[0.42474916387959866,"#9D2B62"],[0.42809364548494983,"#9E2C61"],[0.43143812709030094,"#9F2C61"],[0.43478260869565216,"#A12D60"],[0.43812709030100333,"#A22E5F"],[0.4414715719063545,"#A32F5F"],[0.44481605351170567,"#A52F5E"],[0.44816053511705684,"#A6305D"],[0.451505016722408,"#A7315D"],[0.45484949832775917,"#A8315C"],[0.45819397993311034,"#AA325B"],[0.46153846153846151,"#AB335B"],[0.46488294314381273,"#AC345A"],[0.46822742474916385,"#AD3459"],[0.47157190635451501,"#AF3559"],[0.47491638795986618,"#B03658"],[0.47826086956521729,"#B13657"],[0.48160535117056852,"#B23756"],[0.48494983277591969,"#B43856"],[0.48829431438127091,"#B53955"],[0.49163879598662208,"#B63954"],[0.49498327759197319,"#B73A54"],[0.49832775919732442,"#B93B53"],[0.50167224080267558,"#BA3B52"],[0.50501672240802664,"#BB3C51"],[0.50836120401337792,"#BC3D51"],[0.51170568561872909,"#BD3E50"],[0.51505016722408015,"#BF3E4F"],[0.51839464882943143,"#C03F4E"],[0.52173913043478259,"#C1404E"],[0.52508361204013376,"#C2404D"],[0.52842809364548493,"#C3414C"],[0.5317725752508361,"#C5424B"],[0.53511705685618727,"#C6434B"],[0.53846153846153844,"#C7434A"],[0.5418060200668896,"#C84449"],[0.54515050167224077,"#C94548"],[0.54849498327759194,"#CB4647"],[0.55183946488294311,"#CC4647"],[0.55518394648829428,"#CD4746"],[0.55852842809364545,"#CE4845"],[0.56187290969899661,"#CF4944"],[0.56521739130434778,"#D14943"],[0.56856187290969895,"#D24A42"],[0.57190635451505023,"#D34B42"],[0.57525083612040129,"#D44B41"],[0.57859531772575246,"#D54C40"],[0.58193979933110374,"#D74D3F"],[0.58528428093645479,"#D84E3E"],[0.58862876254180596,"#D94E3D"],[0.59197324414715713,"#DA4F3C"],[0.59531772575250841,"#DB503B"],[0.59866220735785947,"#DD513A"],[0.60200668896321063,"#DD523A"],[0.60535117056856191,"#DE5439"],[0.60869565217391297,"#DE5539"],[0.61204013377926414,"#DF5739"],[0.61538461538461542,"#E05838"],[0.61872909698996659,"#E05A38"],[0.62207357859531764,"#E15B38"],[0.62541806020066892,"#E15D37"],[0.62876254180602009,"#E25E37"],[0.63210702341137115,"#E26037"],[0.63545150501672232,"#E36136"],[0.6387959866220736,"#E36336"],[0.64214046822742465,"#E46435"],[0.64548494983277582,"#E56635"],[0.6488294314381271,"#E56734"],[0.65217391304347827,"#E66934"],[0.65551839464882933,"#E66A34"],[0.65886287625418061,"#E76C33"],[0.66220735785953178,"#E76D33"],[0.66555183946488283,"#E86F32"],[0.66889632107023411,"#E87032"],[0.67224080267558528,"#E97131"],[0.67558528428093645,"#E97331"],[0.67892976588628751,"#EA7430"],[0.68227424749163879,"#EA7630"],[0.68561872909698995,"#EB772F"],[0.68896321070234101,"#EC782E"],[0.69230769230769229,"#EC7A2E"],[0.69565217391304346,"#ED7B2D"],[0.69899665551839463,"#ED7D2D"],[0.7023411371237458,"#EE7E2C"],[0.70568561872909696,"#EE7F2B"],[0.70903010033444813,"#EF812B"],[0.7123745819397993,"#EF822A"],[0.71571906354515047,"#F08329"],[0.71906354515050164,"#F08529"],[0.72240802675585281,"#F18628"],[0.72575250836120397,"#F18727"],[0.72909698996655514,"#F28926"],[0.73244147157190631,"#F28A26"],[0.73578595317725748,"#F38C25"],[0.73913043478260865,"#F38D24"],[0.74247491638795982,"#F48E23"],[0.7458193979933111,"#F49022"],[0.74916387959866215,"#F59121"],[0.75250836120401332,"#F59220"],[0.7558528428093646,"#F6941F"],[0.75919732441471566,"#F6951E"],[0.76254180602006683,"#F7961D"],[0.76588628762541799,"#F7981C"],[0.76923076923076927,"#F8991B"],[0.77257525083612033,"#F89A19"],[0.7759197324414715,"#F99C18"],[0.77926421404682278,"#F99D16"],[0.78260869565217384,"#FA9E15"],[0.785953177257525,"#FA9F13"],[0.78929765886287628,"#FAA111"],[0.79264214046822734,"#FBA20F"],[0.79598662207357851,"#FBA30D"],[0.79933110367892979,"#FCA50B"],[0.80267558528428096,"#FCA60F"],[0.80602006688963201,"#FCA815"],[0.80936454849498318,"#FDA919"],[0.81270903010033446,"#FDAB1D"],[0.81605351170568552,"#FDAC21"],[0.81939799331103669,"#FDAE25"],[0.82274247491638797,"#FEAF28"],[0.82608695652173914,"#FEB12B"],[0.82943143812709019,"#FEB22E"],[0.83277591973244147,"#FEB431"],[0.83612040133779264,"#FFB534"],[0.8394648829431437,"#FFB736"],[0.84280936454849498,"#FFB839"],[0.84615384615384615,"#FFBA3C"],[0.84949832775919731,"#FFBB3E"],[0.85284280936454837,"#FFBD41"],[0.85618729096989965,"#FFBE43"],[0.85953177257525082,"#FFC046"],[0.86287625418060188,"#FFC148"],[0.86622073578595316,"#FFC34B"],[0.86956521739130432,"#FFC44D"],[0.87290969899665549,"#FFC64F"],[0.87625418060200666,"#FFC752"],[0.87959866220735783,"#FFC954"],[0.882943143812709,"#FFCA56"],[0.88628762541806017,"#FFCC59"],[0.88963210702341133,"#FFCD5B"],[0.8929765886287625,"#FFCF5D"],[0.89632107023411367,"#FFD060"],[0.89966555183946484,"#FFD262"],[0.90301003344481601,"#FFD364"],[0.90635451505016718,"#FFD566"],[0.90969899665551834,"#FFD669"],[0.91304347826086951,"#FFD86B"],[0.91638795986622068,"#FFD96D"],[0.91973244147157196,"#FFDB6F"],[0.92307692307692302,"#FFDC72"],[0.92642140468227419,"#FFDE74"],[0.92976588628762546,"#FFDF76"],[0.93311036789297652,"#FFE178"],[0.93645484949832769,"#FFE27A"],[0.93979933110367886,"#FFE47D"],[0.94314381270903003,"#FFE57F"],[0.9464882943143812,"#FFE781"],[0.94983277591973236,"#FFE883"],[0.95317725752508364,"#FFEA85"],[0.95652173913043459,"#FFEB88"],[0.95986622073578598,"#FFED8A"],[0.96321070234113704,"#FFEE8C"],[0.96655518394648821,"#FFF08E"],[0.96989966555183937,"#FFF190"],[0.97324414715719065,"#FEF392"],[0.97658862876254182,"#FEF495"],[0.97993311036789299,"#FEF697"],[0.98327759197324416,"#FEF799"],[0.98662207357859522,"#FDF99B"],[0.98996655518394638,"#FDFA9D"],[0.99331103678929755,"#FDFCA0"],[0.99665551839464883,"#FCFDA2"],[1,"#FCFFA4"]],"colorbar":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"thickness":23.039999999999996,"title":"Wildfire Frequency","titlefont":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"tickmode":"array","ticktext":["100","200","300","400","500"],"tickvals":[0.18237071651090342,0.36866355140186907,0.55495638629283484,0.74124922118380066,0.92754205607476636],"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"ticklen":2,"len":0.5}},"xaxis":"x","yaxis":"y","frame":null}],"layout":{"margin":{"t":47.216272312162729,"r":7.3059360730593621,"b":37.260273972602747,"l":169.03279369032794},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"<b> Heatmap of Wildfires Across English Areas <\/b>","font":{"color":"rgba(0,0,0,1)","family":"","size":23.910336239103366},"x":0.5,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[2008.6500000000001,2027.3499999999999],"tickmode":"array","ticktext":["2010","2015","2020","2025"],"tickvals":[2010,2015,2020,2025],"categoryorder":"array","categoryarray":["2010","2015","2020","2025"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Year","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,4.5999999999999996],"tickmode":"array","ticktext":["Majority rural","Intermediate rural","Intermediate urban","Urban"],"tickvals":[1,2,3,4],"categoryorder":"array","categoryarray":["Majority rural","Intermediate rural","Intermediate urban","Urban"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":15.940224159402243},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Area","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Wildfire Frequency","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"4a48525938d4":{"x":{},"y":{},"fill":{},"text":{},"type":"heatmap"}},"cur_data":"4a48525938d4","visdat":{"4a48525938d4":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>During the start of creating this visualisation, I experienced multiple issues that caused my data to be plotted incorrectly. To ensure that my data was plotted correctly, I had to convert my year variable back to a numerical variable, using the ‘<strong>as.numeric</strong>’ function.</p>
+<p>One key issue I struggled with, was having each pixel/box on the interactive heatmap showing the correct value of the total number of wildfires for that year. I found that when using ‘<strong>ggplotly()</strong>’ it may have incorrectly interpreted my original ’<strong>geom_tile()’</strong> dates, and to fix this I created a custom text aesthetic.</p>
+<p>Once having fixed these issues, my map was produced successfully.</p>
+<p>This map shows that urban and intermediate urban areas experienced the lowest number of wildfires overall, with the majority rural areas experiencing the highest numbers on average. The map also showed that the years…experienced the largest numbers of fires.</p>
+<p>Note: Making the heatmap interactive takes away the subtitle previously added.</p>
+</section>
+</section>
+<section id="summary" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Summary</h1>
+<p>This data was able to show that more urban English areas experience the highest number of wildfires overall, and that on average more recent years have experienced the larges number of fires.</p>
+<p>For future project, it may come as a benefit to analyse the individual English areas and potentially create a map highlighting the more vulnerable areas, to further explore the relationship between geographical location and likelihood of experiencing wildfires.</p>
+<p>As a complete R beginner, I learned many valuable and transferable skills throughout this project. This project has allowed me to gain knowledge and confidence in the basics of coding and data wrangling, which at times was quite difficult. There were some skills I had to learn outside of the teaching practicals, such as making animated scatter plot, which was very helpful in helping me to learn to navigate different online forums and other Github pages to find the exact help I needed.</p>
+<p>This project has made coding more enjoyable for me and has set me up with many valuable skills I will use throughout the rest of my master’s degree, and potentially my future career.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
