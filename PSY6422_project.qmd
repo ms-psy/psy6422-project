@@ -131,6 +131,7 @@ new_clean <- distinct(df)
 print(new_clean) 
 
 #viewing new data
+
 view(new_clean)
 head(new_clean)
 ```
@@ -138,17 +139,20 @@ head(new_clean)
 ## Visualisation 1
 
 ```{r}
-#making reversed bar chart
+#making reversed bar chart showing the number of wildfires in England from 2010 to 2026
 
+#loading necessary packages
 library(dplyr)
 library(ggplot2)
 
 #Calculating the correct total wildfires per year
+
 yearly_bars <- new_clean %>%
   group_by(calendar_year) %>%
   summarise(total_wildfires = sum(number_of_wildfires * n, na.rm = TRUE), .groups = "drop")
 
 #creating the bar chart using ggplot and customising the theme
+
 ggplot(yearly_bars, aes(x = factor(calendar_year), y = total_wildfires)) +
   geom_col(fill = "#D55E00") +
   coord_flip() +
@@ -182,6 +186,8 @@ This graph shows that the highest years across all English areas were 2018, 2022
 ```{r}
 #interactive heatmap showing the number of wildfires in rural and urban areas from 2010 to 2026
 
+#loading necessary packages 
+
 library(dplyr)
 library(ggplot2)
 library(forcats)
@@ -189,6 +195,7 @@ library(plotly)
 
 
 #Pulling out the 4 key dates I want plotted on x axis and summarising the number of wildfires
+
 plot_data <- new_clean %>%
   mutate(year_num = as.numeric(substr(as.character(calendar_year), 1, 4))) %>%
   filter(!is.na(year_num)) %>%
@@ -226,6 +233,7 @@ Wildfire_heatmap <- ggplot(
   )
 
 #loading the interactive heatmap 
+
 ggplotly(Wildfire_heatmap, tooltip = "text")
 
 ```
