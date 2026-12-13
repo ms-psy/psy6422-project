@@ -4,6 +4,6 @@ format: html
 editor: visual
 ---
 
-# Another Quarto Document 
+# Another Quarto Document
 
 This is my new quarto document that links from my home page.
