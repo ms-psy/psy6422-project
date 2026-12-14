@@ -1,0 +1,259 @@
+---
+title: "PSY6422 Project"
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Wildfires Across Different English Areas (2010 to 2026)
+
+::: callout-note
+## Before following along, please make sure that you have all the appropriate packages installed and loaded. Refer to the README and as listed below.
+:::
+
+```{r}
+#packages to load 
+
+library(tidyverse)
+library(readxl) 
+library(janitor)
+library(ggplot2)
+library(plotly)
+library(ggtext)
+library(ggpubr)
+library(dplyr)
+library(here)
+```
+
+## The Data Origins
+
+The data used in this project was gathered from the government [website](https://www.gov.uk/government/statistics/provisional-wildfire-statistics-for-england-2010-to-2026), which provides wildfire statistical data for different English regions.
+
+The website contains numerous wildfire data excel spreadsheets, for the purpose of this project the spreadsheet titled "Table A83" was selected.
+
+## Research Question {#sec-data}
+
+```{=html}
+This project set out to investigate whether the number of English wildfires increased with the year, along with whether rural or urban English areas experience more wildfires. 
+
+Note: Because of the specific research question, the only excel sheet used was “Data – casualties”. 
+```
+
+```         
+```
+
+## Data Preparation
+
+```{r}
+#loaded in the data and specific excel spreadsheet 
+
+library(tidyverse)
+library(here)
+library(readxl)
+
+Wildfire_data <- read_excel(
+  here("Wildfires_Big_Dataset.xlsx"), 
+  sheet = "Data - casualties"
+)
+
+
+#viewed the data to see which headings it contained 
+
+view(Wildfire_data)
+head(Wildfire_data)
+
+#got a summary of the data
+
+summary(Wildfire_data)
+
+```
+
+```{=pdf}
+From this, I saw that the headings used were inconsistent in format and so needed to manipulate these, making them all snake case. 
+```
+```{r}
+#cleaning column names 
+
+library(janitor)
+clean_names(Wildfire_data)
+
+#assinging cleaned data to new object
+
+Wildfire_clean <- clean_names(Wildfire_data) 
+head(Wildfire_clean)
+
+```
+
+```{=html}
+In order to use this data to analyse and make visualisations, I had to choose the appropriate columns to answer my research questions.
+
+In this case, "calendar_year", "is_met_non_met", "urban_rural" and "number_of_wildfires". 
+
+However, the calendar year was incompatible with the analysis and visualisations needed for this project, as it was a numeric value and so it had to be changed to a categorical value.
+```
+
+```{r}
+#changing type of variable 
+
+Wildfire_clean$calendar_year <- as.factor(Wildfire_clean$calendar_year)
+
+```
+
+```{=html}
+Before making the visualisations, the desired columns needed to be grouped together, collapsing the irrelevant columns. 
+```
+
+```{r}
+#grouped data columns together 
+
+df<-Wildfire_clean %>% 
+  
+  group_by(calendar_year, is_met_non_met, urban_rural, number_of_wildfires)%>%
+  reframe(number_of_wildfires, n = n()) 
+```
+
+Due to this being a large data set, duplicate values needed to be removed.
+
+```{r}
+#| output: false
+#removing duplicates 
+
+duplicated(df)
+new_clean <- distinct(df)
+
+print(new_clean) 
+
+#viewing new data
+
+view(new_clean)
+head(new_clean)
+```
+
+## Visualisation 1
+
+```{r}
+#making reversed bar chart showing the number of wildfires in England from 2010 to 2026
+
+#loading necessary packages
+library(dplyr)
+library(ggplot2)
+
+#Calculating the correct total wildfires per year
+
+yearly_bars <- new_clean %>%
+  group_by(calendar_year) %>%
+  summarise(total_wildfires = sum(number_of_wildfires * n, na.rm = TRUE), .groups = "drop")
+
+#creating the bar chart using ggplot and customising the theme
+
+ggplot(yearly_bars, aes(x = factor(calendar_year), y = total_wildfires)) +
+  geom_col(fill = "#D55E00") +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) + 
+  labs(
+    title = "Number of Wildfires in England from 2010 to 2026",
+    x = "Year",
+    y = "Number of Wildfires"
+  ) +
+
+theme_minimal() +
+  theme(
+    axis.title = element_text(size = 14, face = "bold"),
+    axis.text = element_text(size = 11),      
+    plot.title = element_text(size = 16, face = "bold")
+  )
+
+
+```
+
+Whilst creating this bar chart I ran into an issue with my original cleaned data (new_clean). This data set has summarised the number of wildfires and number of column, and so when I originally plotted my bar chart, the wildfire values were incorrect.
+
+Using the function '**geom_col()**' helped to plot my true numeric values., as it made the bar height proportionate to the number of wildfires in each individual year.
+
+For a better visualisation experience, plotting the 'Year" values on the Y axis helped with readability.
+
+This graph shows that the highest years across all English areas were 2018, 2022 and 2026. There is a slight difference over the years, with the more recent years experiencing a higher number of wildfires. However, this trend is not consistent, with no steady increase of wildfires over the years.
+
+## Visualisation 2
+
+```{r}
+#interactive heatmap showing the number of wildfires in rural and urban areas from 2010 to 2026
+
+#loading necessary packages 
+
+library(dplyr)
+library(ggplot2)
+library(forcats)
+library(plotly)
+
+
+#Pulling out the 4 key dates I want plotted on x axis and summarising the number of wildfires
+
+plot_data <- new_clean %>%
+  mutate(year_num = as.numeric(substr(as.character(calendar_year), 1, 4))) %>%
+  filter(!is.na(year_num)) %>%
+  group_by(year_num, urban_rural) %>%
+  summarise(total_wildfires = sum(number_of_wildfires, na.rm = TRUE), .groups = "drop") %>%
+  mutate(urban_rural = fct_reorder(urban_rural, total_wildfires, .fun = "mean"))
+
+#Creating the heatmap with chosen themes
+Wildfire_heatmap <- ggplot(
+  data = plot_data,
+  mapping = aes(
+    x = year_num,
+    y = urban_rural,
+    fill = total_wildfires,
+    text = paste0(
+      "Year: ", year_num, "<br>",
+      "Area: ", urban_rural, "<br>",
+      "Wildfires: ", total_wildfires
+    )
+  )
+) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "inferno") +
+  scale_x_continuous(breaks = seq(2010, max(plot_data$year_num, na.rm = TRUE), by = 5)) +
+  labs(
+    title = "Heatmap of Wildfires Across English Areas",
+    subtitle = "Ranging from 2010 to 2026",
+    x = "Year",
+    y = "Area",
+    fill = "Wildfire Frequency"
+  ) +
+  theme(
+    plot.title = element_text(size = 18, face = "bold", hjust = 0.5),
+    axis.text.y = element_text(size = 12)
+  )
+
+#loading the interactive heatmap 
+
+ggplotly(Wildfire_heatmap, tooltip = "text")
+
+```
+
+During the start of creating this visualisation, I experienced multiple issues that caused my data to be plotted incorrectly. To ensure that my data was plotted correctly, I had to convert my year variable back to a numerical variable, using the '**as.numeric**' function.
+
+One key issue I struggled with, was having each pixel/box on the interactive heatmap showing the correct value of the total number of wildfires for that year. I found that when using '**ggplotly()**' it may have incorrectly interpreted my original '**geom_tile()'** dates, and to fix this I created a custom text aesthetic.
+
+Once having fixed these issues, my map was produced successfully.
+
+This map shows that urban and intermediate urban areas experienced the lowest number of wildfires overall, with the majority rural areas experiencing the highest numbers on average. The map also showed that the years…experienced the largest numbers of fires.
+
+Note: Making the heatmap interactive takes away the subtitle previously added.
+
+# Summary
+
+This data was able to show that more urban English areas experience the highest number of wildfires overall, and that on average more recent years have experienced the larges number of fires.
+
+For future project, it may come as a benefit to analyse the individual English areas and potentially create a map highlighting the more vulnerable areas, to further explore the relationship between geographical location and likelihood of experiencing wildfires.
+
+As a complete R beginner, I learned many valuable and transferable skills throughout this project. This project has allowed me to gain knowledge and confidence in the basics of coding and data wrangling, which at times was quite difficult. There were some skills I had to learn outside of the teaching practicals, such as making animated scatter plot, which was very helpful in helping me to learn to navigate different online forums and other Github pages to find the exact help I needed.
+
+This project has made coding more enjoyable for me and has set me up with many valuable skills I will use throughout the rest of my master’s degree, and potentially my future career.
